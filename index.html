@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Soccer in the Air</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">SOCCER IN THE AIR</div>
+    <div class="scoreboard">
+      <span class="team home" id="homeName">Home</span>
+      <span id="score">0 - 0</span>
+      <span class="team away" id="awayName">Away</span>
+      <span class="clock" id="clock">—:—</span>
+    </div>
+  </header>
+
+  <main>
+    <div class="controls">
+      <b>Controls:</b>
+      Move: <kbd>WASD</kbd>/<kbd>↑↓←→</kbd> • Sprint: <kbd>Shift</kbd> or on‑screen btn •
+      Pass (next): <kbd>X</kbd> • <b>Shoot (hold): <kbd>C</kbd></b> • Switch: <kbd>Q</kbd> • Defend: <kbd>Z</kbd> • Slide: <kbd>V</kbd>
+    </div>
+    <div class="canvas-wrap">
+      <canvas id="game" width="1100" height="650" aria-label="11 v 11 football match"></canvas>
+      <button id="sprintBtn" class="floating-btn" aria-label="Sprint">SPRINT</button>
+    </div>
+
+    <section id="overlay" class="overlay visible">
+      <div class="panel">
+        <h1>Soccer in the Air</h1>
+        <p>Off‑brand teams • Super Liquid Soccer‑style pitch • Auto‑nearest player control • Hold‑to‑shoot • Trophy ceremony.</p>
+        <div class="settings grid">
+          <label>Choose Your Team
+            <select id="teamSelect"></select>
+          </label>
+          <label>Match Length
+            <select id="matchLength">
+              <option value="4">4 min (2x2)</option>
+              <option value="6" selected>6 min (2x3)</option>
+              <option value="10">10 min (2x5)</option>
+            </select>
+          </label>
+          <label>Difficulty
+            <select id="difficulty">
+              <option value="easy">Easy</option>
+              <option value="normal" selected>Normal</option>
+              <option value="hard">Hard</option>
+            </select>
+          </label>
+        </div>
+        <button id="btnStart" class="cta">Kick Off</button>
+      </div>
+    </section>
+
+    <section id="overlayEnd" class="overlay">
+      <div class="panel">
+        <h2>Full Time</h2>
+        <p id="final"></p>
+        <div>
+          <button id="btnRestart" class="cta">Play Again</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span>Hold <b>C</b> to charge your shot — release to shoot.</span>
+  </footer>
+
+  <script src="game.js"></script>
+</body>
+</html>
